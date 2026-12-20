@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضرب — مدرّب جدول الضرب بجولات وإحصاءات | Eng Amer Karim · AK125</title>
+<meta name="description" content="ضرب: اختار الجداول اللي عايز تتدرب عليها، وجولات من 10 أسئلة بتوقيت وعدّاد صح وغلط وسلسلة، وتقرير بعد الجولة بأضعف الجداول وإعادة الغلط بس. أداة من Eng Amer Karim · AK125.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Software Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#08090f; --bg2:#0d1018; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --ink:#eef1fa; --mut:#939cb3; --acc:#7dd3fc; --acc2:#fca5a5; --good:#86efac; --warn:#fbbf24;
+  --r:18px; --mx:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(1000px 560px at 84% -6%,rgba(125,211,252,.14),transparent 60%),
+             radial-gradient(820px 500px at 4% 12%,rgba(134,239,172,.09),transparent 58%),
+             linear-gradient(180deg,var(--bg),var(--bg2) 58%,#070810);
+  color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--mx);margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(8,9,15,.82);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700}
+.brand .badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--acc),#3b9bd6);color:#04202e;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(125,211,252,.24)}
+.brand small{display:block;color:var(--mut);font-weight:500;font-size:11px;letter-spacing:1.4px}
+nav.main{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+nav.main a{color:var(--mut);font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid transparent}
+nav.main a:hover{color:var(--ink);background:rgba(255,255,255,.05);border-color:var(--line);text-decoration:none}
+.snd{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 13px;cursor:pointer}
+.snd:hover{color:var(--ink);border-color:rgba(125,211,252,.5)}
+.snd .dot{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.snd.off .dot{background:#5d6b66}
+section{padding:54px 0;scroll-margin-top:78px}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.2;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 10px;font-weight:800}
+h3{font-size:17px;margin:0 0 10px}
+p.lead{color:var(--mut);font-size:clamp(15px,1.7vw,17px);line-height:1.85;max-width:64ch;margin:0 0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--acc);border:1px solid rgba(125,211,252,.32);background:rgba(125,211,252,.09);padding:6px 13px;border-radius:999px;margin-bottom:16px}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mut);border-radius:12px;padding:9px 15px;font-family:inherit;font-size:14px;cursor:pointer;min-width:52px}
+.chip.on{color:#04202e;background:linear-gradient(140deg,var(--acc),#3b9bd6);border-color:transparent;font-weight:800}
+.stage{position:relative;text-align:center;padding:26px 16px;border-radius:20px;border:1px solid var(--line);background:radial-gradient(600px 260px at 50% 0%,rgba(125,211,252,.12),transparent 60%),rgba(0,0,0,.28);margin-top:18px}
+.q{font-size:clamp(34px,7vw,64px);font-weight:800;letter-spacing:1px;direction:ltr;margin:6px 0 16px}
+.q small{font-size:.55em;color:var(--mut);font-weight:600}
+input[type=number]{width:190px;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:var(--ink);font-size:26px;font-weight:800;text-align:center;direction:ltr;font-family:inherit}
+input[type=number]:focus{outline:none;border-color:rgba(125,211,252,.6);box-shadow:0 0 0 3px rgba(125,211,252,.12)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;background:linear-gradient(140deg,var(--acc),#3b9bd6);color:#04202e;box-shadow:0 8px 22px rgba(125,211,252,.2);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{border-color:rgba(125,211,252,.55);color:var(--acc)}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.st{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.st .k{font-size:12px;color:var(--mut);margin-bottom:6px}
+.st .v{font-size:20px;font-weight:800;direction:ltr}
+.fb{min-height:28px;font-size:16px;font-weight:700;margin-top:12px}
+.fb.ok{color:var(--good)}
+.fb.no{color:var(--acc2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07)}
+th{color:var(--mut);font-weight:600;font-size:12.5px}
+td.num{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(134,239,172,.4);color:var(--good);background:rgba(134,239,172,.08)}
+.pill.warn{border-color:rgba(251,191,36,.45);color:var(--warn);background:rgba(251,191,36,.08)}
+.tip{background:rgba(125,211,252,.08);border:1px solid rgba(125,211,252,.26);border-radius:14px;padding:13px 15px;font-size:14px;color:#dbefff;line-height:1.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13.5px;margin-top:26px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){
+  nav.main{display:none}
+  .top .wrap{height:60px}
+  .grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  section{padding:42px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="badge">AK</div>
+      <div>Eng Amer Karim<small>AK125</small></div>
+    </div>
+    <nav class="main">
+      <a href="#train">التدريب</a>
+      <a href="#report">التقرير</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="sndBtn" type="button" aria-label="تشغيل أو إيقاف الصوت"><span class="dot"></span><span id="sndTxt">صوت: مقفول</span></button>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section id="train">
+    <span class="eyebrow">ضرب · جولات قصيرة على الجداول اللي تعبان فيها</span>
+    <h1>درّب جدول الضرب<br>في جولة 10 أسئلة.</h1>
+    <p class="lead">
+      اختار الجداول اللي عايز تتدرب عليها، وابدأ جولة. كل سؤال بيتوقّت، والغلط بيتسجل عشان تعيده لوحده،
+      وفي آخر الجولة تقرير يقولك أضعف جدول عندك.
+    </p>
+
+    <div class="panel">
+      <h3>اختار الجداول</h3>
+      <div class="chips" id="chips"></div>
+      <div class="row" style="justify-content:flex-start;margin-top:16px">
+        <button class="btn" id="startBtn" type="button">ابدأ الجولة</button>
+        <button class="btn ghost sm" id="allBtn" type="button">كل الجداول</button>
+        <button class="btn ghost sm" id="noneBtn" type="button">مسح الاختيار</button>
+        <span class="pill" id="pickPill">—</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="q" id="qText">٢ × ٣ = <small>؟</small></div>
+      <div class="row">
+        <input type="number" id="ansIn" inputmode="numeric" placeholder="؟" disabled>
+        <button class="btn" id="okBtn" type="button" disabled>تأكيد</button>
+      </div>
+      <div class="fb" id="fb"></div>
+      <div class="stats">
+        <div class="st"><div class="k">السؤال</div><div class="v" id="stQ">0/10</div></div>
+        <div class="st"><div class="k">صح</div><div class="v" id="stOk">0</div></div>
+        <div class="st"><div class="k">غلط</div><div class="v" id="stNo">0</div></div>
+        <div class="st"><div class="k">السلسلة</div><div class="v" id="stStreak">0</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="wrap">
+  <section id="report">
+    <h2>التقرير</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>آخر جولة</h3>
+        <div id="reportBox"><div class="tip">لسه مفيش جولة. اختار الجداول وابدأ.</div></div>
+      </div>
+      <div class="panel">
+        <h3>الغلط</h3>
+        <div id="wrongBox"><div class="tip">مفيش أخطاء مسجّلة.</div></div>
+        <div style="margin-top:14px">
+          <button class="btn ghost sm" id="retryWrong" type="button" disabled>أعد الغلط بس</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>عن المشروع</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead">
+          ضرب مدرّب حساب سريع: بيولّد الأسئلة من الجداول اللي تختارها، وبيوقّت كل جولة،
+          وبيحفظ الغلط في نفس الصفحة عشان تعيده على طول.
+        </p>
+        <p class="lead" style="margin-bottom:0">
+          مفيش أي بيانات بتتبعت لأي سيرفر، وكل حاجة بتتصفّر لو عملت تحديث للصفحة.
+          الوقت هنا للتدريب بس، مش امتحان.
+        </p>
+      </div>
+      <div class="panel">
+        <h3>نصايح تدريب</h3>
+        <div class="stat" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.09)"><span style="color:var(--mut)">جولة قصيرة</span><b>أحسن من طويلة</b></div>
+        <div class="stat" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.09)"><span style="color:var(--mut)">راجع الغلط فوراً</span><b>تثبيت أسرع</b></div>
+        <div class="stat" style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--mut)">جدول واحد كل يوم</span><b>أسهل في الالتزام</b></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>ضرب — مدرّب جدول الضرب · 2026</div>
+    <div>Eng Amer Karim · AK125</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var muted = true;
+  var TABLES = [2,3,4,5,6,7,8,9,10,11,12];
+  var selected = [2,3,4,5];
+  var ROUND = 10;
+
+  var session = null;   // {questions:[{a,b,ans,ok,ms}], idx, startedAt, wrong:[]}
+  var lastReport = null;
+  var wrongPool = [];
+
+  var ac = null;
+  function ctx(){
+    if(muted) return null;
+    if(!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
+    if(ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function tone(f, d, type){
+    var a = ctx(); if(!a) return;
+    var t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f || 620, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.07, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (d || 0.1));
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + (d || 0.1) + 0.02);
+  }
+  function good(){ tone(760, 0.1); }
+  function bad(){ tone(260, 0.18, "square"); }
+
+  function setT(id, v){ var e = document.getElementById(id); if(e) e.textContent = v; }
+  function rnd(n){ return Math.floor(Math.random() * n); }
+
+  function renderChips(){
+    var box = document.getElementById("chips");
+    box.innerHTML = "";
+    TABLES.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (selected.indexOf(t) !== -1 ? " on" : "");
+      b.textContent = t;
+      b.addEventListener("click", function(){
+        var i = selected.indexOf(t);
+        if(i === -1) selected.push(t); else selected.splice(i, 1);
+        selected.sort(function(x, y){ return x - y; });
+        renderChips(); updatePick();
+        tone(520 + t * 10, 0.06);
+      });
+      box.appendChild(b);
+    });
+  }
+  function updatePick(){
+    var pill = document.getElementById("pickPill");
+    pill.textContent = selected.length ? (selected.length + " جدول: " + selected.join(" · ")) : "اختار جدول واحد على الأقل";
+    pill.className = "pill" + (selected.length ? "" : " warn");
+  }
+
+  function newQuestion(a, b){
+    var pool = selected.length ? selected : [2,3];
+    var x = (a !== undefined) ? a : pool[rnd(pool.length)];
+    var y = (b !== undefined) ? b : (1 + rnd(12));
+    return { a: x, b: y, ans: x * y };
+  }
+
+  function startRound(questions){
+    var qs = questions || [];
+    if(!qs.length){
+      for(var i = 0; i < ROUND; i++) qs.push(newQuestion());
+    }
+    session = { questions: qs, idx: 0, startedAt: Date.now(), times: [], wrong: [], streak: 0, best: 0, ok: 0, no: 0 };
+    document.getElementById("ansIn").disabled = false;
+    document.getElementById("okBtn").disabled = false;
+    document.getElementById("ansIn").value = "";
+    document.getElementById("ansIn").focus();
+    document.getElementById("fb").textContent = "";
+    showQuestion();
+  }
+
+  function showQuestion(){
+    if(!session) return;
+    var q = session.questions[session.idx];
+    if(!q){
+      finishRound();
+      return;
+    }
+    setT("qText", "");
+    document.getElementById("qText").innerHTML = q.a + " × " + q.b + " = <small>؟</small>";
+    setT("stQ", (session.idx + 1) + "/" + session.questions.length);
+    setT("stOk", session.ok);
+    setT("stNo", session.no);
+    setT("stStreak", session.streak);
+    document.getElementById("ansIn").value = "";
+    document.getElementById("ansIn").focus();
+  }
+
+  function submit(){
+    if(!session) return null;
+    var q = session.questions[session.idx];
+    if(!q) return null;
+    var raw = document.getElementById("ansIn").value;
+    var val = parseInt(raw, 10);
+    if(!isFinite(val)) { bad(); return null; }
+    var ms = Date.now() - session.startedAt;
+    session.startedAt = Date.now();
+    var ok = (val === q.ans);
+    q.ok = ok;
+    q.given = val;
+    q.ms = ms;
+    session.times.push(ms);
+    if(ok){
+      session.ok++; session.streak++; if(session.streak > session.best) session.best = session.streak;
+      document.getElementById("fb").textContent = "صح";
+      document.getElementById("fb").className = "fb ok";
+      good();
+    } else {
+      session.no++; session.streak = 0;
+      session.wrong.push(q);
+      document.getElementById("fb").textContent = "الصح: " + q.ans;
+      document.getElementById("fb").className = "fb no";
+      bad();
+    }
+    session.idx++;
+    showQuestion();
+    if(session && session.idx >= session.questions.length) return { correct: ok, done: true, score: session.ok, total: session.questions.length };
+    return { correct: ok, done: false, score: session.ok, total: session.questions.length };
+  }
+
+  function finishRound(){
+    var s = session;
+    if(!s) return;
+    document.getElementById("ansIn").disabled = true;
+    document.getElementById("okBtn").disabled = true;
+    var total = s.questions.length;
+    var totalMs = s.times.reduce(function(a, b){ return a + b; }, 0);
+    var avg = totalMs / Math.max(1, total);
+
+    var byTable = {};
+    s.questions.forEach(function(q){
+      if(!byTable[q.a]) byTable[q.a] = { a: q.a, total: 0, ok: 0 };
+      byTable[q.a].total++;
+      if(q.ok) byTable[q.a].ok++;
+    });
+    var weakest = null;
+    Object.keys(byTable).forEach(function(k){
+      var t = byTable[k];
+      var rate = t.ok / t.total;
+      if(!weakest || rate < weakest.rate) weakest = { table: t.a, rate: rate, ok: t.ok, total: t.total };
+    });
+
+    lastReport = {
+      total: total, correct: s.ok, wrong: s.no, bestStreak: s.best,
+      avgMs: Math.round(avg), totalMs: totalMs,
+      weakest: weakest, byTable: byTable
+    };
+    wrongPool = s.wrong.slice();
+
+    var pct = Math.round((s.ok / total) * 100);
+    var box = document.getElementById("reportBox");
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">' +
+        '<div style="font-size:34px;font-weight:800;direction:ltr">' + s.ok + "/" + total + '</div>' +
+        '<span class="pill' + (pct >= 80 ? "" : " warn") + '">' + pct + '%</span>' +
+      '</div>' +
+      '<div class="stat" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.09)"><span style="color:var(--mut)">متوسط وقت السؤال</span><b>' + (Math.round(avg / 100) / 10) + ' ثانية</b></div>' +
+      '<div class="stat" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.09)"><span style="color:var(--mut)">أطول سلسلة صح</span><b>' + s.best + '</b></div>' +
+      '<div class="stat" style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--mut)">أضعف جدول</span><b>' + (weakest ? (weakest.table + " (" + Math.round(weakest.rate * 100) + "%)") : "—") + '</b></div>';
+
+    var wb = document.getElementById("wrongBox");
+    if(!s.wrong.length){
+      wb.innerHTML = '<div class="tip">مفيش أخطاء في الجولة دي. جرّب جداول أصعب أو وقت أقل.</div>';
+    } else {
+      var rows = '<table><thead><tr><th>السؤال</th><th>الصح</th></tr></thead><tbody>';
+      s.wrong.forEach(function(q){ rows += '<tr><td class="num">' + q.a + " × " + q.b + '</td><td class="num">' + q.ans + '</td></tr>'; });
+      rows += '</tbody></table>';
+      wb.innerHTML = rows;
+    }
+    document.getElementById("retryWrong").disabled = !s.wrong.length;
+    setT("stStreak", s.best);
+    tone(680, 0.14);
+  }
+
+  document.getElementById("okBtn").addEventListener("click", submit);
+  document.getElementById("ansIn").addEventListener("keydown", function(e){ if(e.key === "Enter") submit(); });
+  document.getElementById("startBtn").addEventListener("click", function(){ startRound(); });
+  document.getElementById("allBtn").addEventListener("click", function(){
+    selected = TABLES.slice(); renderChips(); updatePick();
+  });
+  document.getElementById("noneBtn").addEventListener("click", function(){
+    selected = []; renderChips(); updatePick();
+  });
+  document.getElementById("retryWrong").addEventListener("click", function(){
+    if(!wrongPool.length) return;
+    var qs = wrongPool.map(function(q){ return { a: q.a, b: q.b, ans: q.ans }; });
+    startRound(qs);
+  });
+
+  var sndBtn = document.getElementById("sndBtn");
+  sndBtn.addEventListener("click", function(){
+    muted = !muted;
+    sndBtn.classList.toggle("off", muted);
+    document.getElementById("sndTxt").textContent = muted ? "صوت: مقفول" : "صوت: شغّال";
+    if(!muted) tone(660, 0.1);
+  });
+  sndBtn.classList.add("off");
+
+  renderChips();
+  updatePick();
+
+  window.__darb = {
+    select: function(list){ selected = Array.isArray(list) && list.length ? list.slice() : [2,3]; renderChips(); updatePick(); return selected.slice(); },
+    start: function(tables, count){
+      if(Array.isArray(tables) && tables.length) selected = tables.slice();
+      ROUND = count || ROUND;
+      renderChips(); updatePick();
+      startRound();
+      return session ? session.questions.length : 0;
+    },
+    current: function(){
+      if(!session) return null;
+      var q = session.questions[session.idx];
+      return q ? { a: q.a, b: q.b, index: session.idx } : null;
+    },
+    answer: function(v){
+      document.getElementById("ansIn").value = v;
+      return submit();
+    },
+    state: function(){
+      return {
+        selected: selected.slice(),
+        running: !!(session && session.idx < session.questions.length),
+        ok: session ? session.ok : 0,
+        no: session ? session.no : 0,
+        total: session ? session.questions.length : 0,
+        report: lastReport
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>
